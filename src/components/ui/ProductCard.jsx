@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Eye, Heart, ShoppingBag } from "lucide-react";
 import { useStore } from "../../context/store-context";
 import { discountPercent, formatPrice } from "../../data/products";
 import Rating from "./Rating";
+import SmartImage from "./SmartImage";
 
 const StockIndicator = ({ stock }) => {
   if (stock === 0)
@@ -26,7 +27,6 @@ const StockIndicator = ({ stock }) => {
 
 const ProductCard = ({ product }) => {
   const { addToCart, toggleWishlist, wishlist, openQuickView } = useStore();
-  const [imageLoaded, setImageLoaded] = useState(false);
   const inWishlist = wishlist.includes(product.id);
   const discount = discountPercent(product);
   const outOfStock = product.stock === 0;
@@ -34,25 +34,18 @@ const ProductCard = ({ product }) => {
   return (
     <article className="group flex flex-col bg-surface border border-line rounded-2xl p-4 shadow-card hover:shadow-lift hover:-translate-y-1 transition-all duration-300">
       <div className="relative w-full aspect-[4/3] mb-4 overflow-hidden rounded-xl bg-elevated">
-        {!imageLoaded && (
-          <div className="absolute inset-0 animate-pulse bg-line/60" aria-hidden="true" />
-        )}
-        <button
-          type="button"
-          onClick={() => openQuickView(product.id)}
+        <Link
+          to={`/product/${product.id}`}
           className="absolute inset-0 w-full h-full cursor-pointer"
-          aria-label={`Quick view ${product.name}`}
+          aria-label={`View ${product.name} details`}
         >
-          <img
+          <SmartImage
             src={product.image}
             alt={product.name}
-            loading="lazy"
-            onLoad={() => setImageLoaded(true)}
-            className={`w-full h-full object-cover p-0 group-hover:scale-105 transition-all duration-500 ${
-              imageLoaded ? "opacity-100" : "opacity-0"
-            }`}
+            className="w-full h-full"
+            imgClassName="group-hover:scale-105"
           />
-        </button>
+        </Link>
 
         <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5 pointer-events-none">
           {product.isNew && (
@@ -89,7 +82,7 @@ const ProductCard = ({ product }) => {
         <button
           type="button"
           onClick={() => openQuickView(product.id)}
-          className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-ink/85 backdrop-blur text-white text-[11px] font-semibold px-3.5 py-1.5 rounded-full opacity-0 group-hover:opacity-100 focus-visible:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 cursor-pointer whitespace-nowrap"
+          className="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-invert/85 backdrop-blur text-on-invert text-[11px] font-semibold px-3.5 py-1.5 rounded-full opacity-0 group-hover:opacity-100 focus-visible:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300 cursor-pointer whitespace-nowrap"
         >
           <Eye className="w-3.5 h-3.5" /> Quick View
         </button>
@@ -112,13 +105,12 @@ const ProductCard = ({ product }) => {
         </div>
 
         <h3 className="font-semibold text-ink text-sm leading-tight mb-2 line-clamp-1">
-          <button
-            type="button"
-            onClick={() => openQuickView(product.id)}
+          <Link
+            to={`/product/${product.id}`}
             className="text-left hover:text-accent transition-colors cursor-pointer"
           >
             {product.name}
-          </button>
+          </Link>
         </h3>
 
         <Rating value={product.rating} reviews={product.reviews} />

@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, ShieldCheck, Truck } from "lucide-react";
+import SmartImage from "../ui/SmartImage";
 
 const Hero = () => {
   return (
-    <section className="relative w-full bg-ink overflow-hidden">
+    <section className="relative w-full bg-invert overflow-hidden">
       <div
         className="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full bg-accent/15 blur-3xl pointer-events-none"
         aria-hidden="true"
@@ -20,14 +21,14 @@ const Hero = () => {
             New Season Drop 2026
           </span>
 
-          <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.05] text-white">
+          <h1 className="text-4xl sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.05] text-on-invert">
             Technology that
             <br />
             feels like the
             <span className="text-accent"> future.</span>
           </h1>
 
-          <p className="text-white/60 text-base sm:text-lg leading-relaxed max-w-lg mt-6">
+          <p className="text-on-invert/60 text-base sm:text-lg leading-relaxed max-w-lg mt-6">
             Discover genuine flagship smartphones, pro tablets, and premium
             audio — with official warranty, honest pricing, and delivery to
             your door.
@@ -36,14 +37,14 @@ const Hero = () => {
           <div className="flex flex-wrap gap-3 mt-8">
             <Link
               to="/shop"
-              className="group inline-flex items-center gap-2 bg-accent hover:bg-orange-600 text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-all duration-300 active:scale-95"
+              className="group inline-flex items-center gap-2 bg-accent hover:bg-accent-strong text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-all duration-300 active:scale-95"
             >
               Shop the Collection
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
               to="/service"
-              className="inline-flex items-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/15 text-sm font-semibold px-7 py-3.5 rounded-full backdrop-blur transition-all duration-300 active:scale-95"
+              className="inline-flex items-center gap-2 bg-on-invert/5 hover:bg-on-invert/10 text-on-invert border border-on-invert/15 text-sm font-semibold px-7 py-3.5 rounded-full backdrop-blur transition-all duration-300 active:scale-95"
             >
               Explore Services
             </Link>
@@ -57,8 +58,8 @@ const Hero = () => {
             ].map(([value, label]) => (
               <div key={label}>
                 <dt className="sr-only">{label}</dt>
-                <dd className="text-2xl sm:text-3xl font-bold text-white">{value}</dd>
-                <dd className="text-[11px] uppercase tracking-wider text-white/40 mt-1">
+                <dd className="text-2xl sm:text-3xl font-bold text-on-invert">{value}</dd>
+                <dd className="text-[11px] uppercase tracking-wider text-on-invert/40 mt-1">
                   {label}
                 </dd>
               </div>
@@ -67,41 +68,42 @@ const Hero = () => {
         </div>
 
         <div className="relative animate-fade-in">
-          <div className="relative rounded-3xl overflow-hidden border border-white/10 aspect-[4/3] shadow-lift">
-            <img
+          <div className="relative rounded-3xl overflow-hidden border border-on-invert/10 aspect-[4/3] shadow-lift">
+            <SmartImage
               src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=1000&auto=format&fit=crop&q=80"
               alt="Apple iPhone 15 Pro in natural titanium"
-              className="w-full h-full object-cover"
+              loading="eager"
               fetchPriority="high"
+              className="absolute inset-0 w-full h-full"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
               <div>
-                <p className="text-[11px] uppercase tracking-widest text-white/60">
+                <p className="text-[11px] uppercase tracking-widest text-on-invert/60">
                   Featured
                 </p>
-                <p className="text-lg font-bold text-white">iPhone 15 Pro</p>
+                <p className="text-lg font-bold text-on-invert">iPhone 15 Pro</p>
               </div>
               <Link
-                to="/shop?q=iPhone"
-                className="bg-white/10 backdrop-blur border border-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-accent hover:border-accent transition-colors whitespace-nowrap"
+                to="/product/1"
+                className="bg-on-invert/10 backdrop-blur border border-on-invert/20 text-on-invert text-xs font-semibold px-4 py-2 rounded-full hover:bg-accent hover:border-accent hover:text-white transition-colors whitespace-nowrap"
               >
                 From $999
               </Link>
             </div>
           </div>
 
-          <div className="absolute -top-4 -left-3 sm:-left-6 bg-white/10 backdrop-blur-lg border border-white/15 rounded-2xl px-4 py-3 flex items-center gap-3 animate-slide-up">
+          <div className="absolute -top-4 -left-3 sm:-left-6 bg-on-invert/10 backdrop-blur-lg border border-on-invert/15 rounded-2xl px-4 py-3 flex items-center gap-3 animate-slide-up">
             <BadgeCheck className="w-5 h-5 text-accent" />
             <div>
-              <p className="text-xs font-bold text-white">100% Genuine</p>
-              <p className="text-[10px] text-white/50">Verified products only</p>
+              <p className="text-xs font-bold text-on-invert">100% Genuine</p>
+              <p className="text-[10px] text-on-invert/50">Verified products only</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="relative border-t border-white/10">
+      <div className="relative border-t border-on-invert/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 py-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {[
             [Truck, "Free express delivery", "On orders over $500"],
@@ -111,8 +113,8 @@ const Hero = () => {
             <div key={title} className="flex items-center gap-3">
               <Icon className="w-5 h-5 text-accent flex-shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-white">{title}</p>
-                <p className="text-[11px] text-white/40">{sub}</p>
+                <p className="text-sm font-semibold text-on-invert">{title}</p>
+                <p className="text-[11px] text-on-invert/40">{sub}</p>
               </div>
             </div>
           ))}

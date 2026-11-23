@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Search, SlidersHorizontal, Star, X } from "lucide-react";
 import { brands, categories, maxPrice, products } from "../../data/products";
+import useScrollLock from "../../hooks/useScrollLock";
 import ProductCard from "../ui/ProductCard";
 import ProductSkeleton from "../ui/ProductSkeleton";
 import Drawer from "../ui/Drawer";
@@ -81,7 +82,7 @@ const FilterPanel = ({
               type="checkbox"
               checked={selectedBrands.includes(brand)}
               onChange={() => onToggleBrand(brand)}
-              className="w-4 h-4 rounded accent-orange-500"
+              className="w-4 h-4 rounded accent-accent"
             />
             {brand}
           </label>
@@ -148,7 +149,7 @@ const FilterPanel = ({
         type="checkbox"
         checked={inStockOnly}
         onChange={(e) => onInStockOnly(e.target.checked)}
-        className="w-4 h-4 rounded accent-orange-500"
+        className="w-4 h-4 rounded accent-accent"
       />
       In stock only
     </label>
@@ -160,13 +161,22 @@ const Shop = () => {
   const query = searchParams.get("q") ?? "";
   const category = searchParams.get("category") ?? "All";
   const sort = searchParams.get("sort") ?? "featured";
+  const brandsParam = searchParams.get("brands") ?? "";
+  const selectedBrands = useMemo(
+    () => brandsParam.split(",").filter((b) => brands.includes(b)),
+    [brandsParam]
+  );
+  const priceCap = Math.min(
+    maxPrice,
+    Math.max(50, Number(searchParams.get("price")) || maxPrice)
+  );
+  const ratingParam = Number(searchParams.get("rating"));
+  const minRating = [3, 4, 5].includes(ratingParam) ? ratingParam : 0;
+  const inStockOnly = searchParams.get("stock") === "1";
 
-  const [selectedBrands, setSelectedBrands] = useState([]);
-  const [priceCap, setPriceCap] = useState(maxPrice);
-  const [minRating, setMinRating] = useState(0);
-  const [inStockOnly, setInStockOnly] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  useScrollLock(filtersOpen);
 
   useEffect(() => {
     const t = setTimeout(() => setLoading(false), 500);
@@ -179,13 +189,6 @@ const Shop = () => {
     else next.set(key, value);
     setSearchParams(next, { replace: true });
   };
-
-  useEffect(() => {
-    document.body.style.overflow = filtersOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [filtersOpen]);
 
   const filtered = useMemo(() => {
     return products
@@ -236,17 +239,19 @@ const Shop = () => {
   const [pageState, setPageState] = useState({ key: filterKey, visible: PAGE_SIZE });
   const visible = pageState.key === filterKey ? pageState.visible : PAGE_SIZE;
 
-  const toggleBrand = (brand) =>
-    setSelectedBrands((prev) =>
-      prev.includes(brand) ? prev.filter((b) => b !== brand) : [...prev, brand]
-    );
+  const toggleBrand = (brand) => {
+    const next = selectedBrands.includes(brand)
+      ? selectedBrands.filter((b) => b !== brand)
+      : [...selectedBrands, brand];
+    updateParam("brands", next.join(","), "");
+  };
+
+  const setPriceCap = (value) => updateParam("price", String(value), String(maxPrice));
+  const setMinRating = (value) => updateParam("rating", String(value), "0");
+  const setInStockOnly = (value) => updateParam("stock", value ? "1" : "", "");
 
   const resetFilters = () => {
     setSearchParams({}, { replace: true });
-    setSelectedBrands([]);
-    setPriceCap(maxPrice);
-    setMinRating(0);
-    setInStockOnly(false);
   };
 
   const activeChips = [
@@ -408,7 +413,7 @@ const Shop = () => {
               </div>
             ) : (
               <>
-                <div className="grid grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-3 gap-5">
+                <div className="grid grid-cols-1 min-[480px]:grid-cols-2 xl:grid-cols-3 gap-5 animate-fade-in">
                   {filtered.slice(0, visible).map((product) => (
                     <ProductCard key={product.id} product={product} />
                   ))}
@@ -450,7 +455,7 @@ const Shop = () => {
             <button
               type="button"
               onClick={() => setFiltersOpen(false)}
-              className="flex-1 bg-accent text-white text-xs font-semibold uppercase tracking-wider py-3 rounded-xl hover:bg-orange-600 transition-colors cursor-pointer"
+              className="flex-1 bg-accent text-white text-xs font-semibold uppercase tracking-wider py-3 rounded-xl hover:bg-accent-strong transition-colors cursor-pointer"
             >
               Show {filtered.length} Results
             </button>

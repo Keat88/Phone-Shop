@@ -556,3 +556,22 @@ export const discountPercent = (product) =>
   product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
 
 export const getProductById = (id) => products.find((p) => p.id === id);
+
+export const getProductGallery = (product) => {
+  const base = product.image.split("?")[0];
+  return [
+    `${base}?w=1000&auto=format&fit=crop&q=80`,
+    `${base}?w=1000&auto=format&fit=crop&crop=entropy&q=80`,
+    `${base}?w=1000&auto=format&fit=crop&crop=edges&q=80`,
+  ];
+};
+
+export const getRelatedProducts = (product, limit = 4) => {
+  const sameCategory = products.filter(
+    (p) => p.category === product.category && p.id !== product.id
+  );
+  const others = products.filter(
+    (p) => p.category !== product.category && p.id !== product.id
+  );
+  return [...sameCategory, ...others].slice(0, limit);
+};

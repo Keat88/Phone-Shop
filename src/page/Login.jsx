@@ -5,14 +5,22 @@ import AuthLayout from "../components/auth/AuthLayout";
 import { useStore } from "../context/store-context";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const REMEMBER_KEY = "mobilex-remember-email";
+
+const readRememberedEmail = () => {
+  try {
+    return localStorage.getItem(REMEMBER_KEY) ?? "";
+  } catch {
+    return "";
+  }
+};
 
 const Login = () => {
   const { login, toast } = useStore();
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-    rememberMe: false,
+  const [formData, setFormData] = useState(() => {
+    const remembered = readRememberedEmail();
+    return { email: remembered, password: "", rememberMe: !!remembered };
   });
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
@@ -37,6 +45,12 @@ const Login = () => {
 
     setLoading(true);
     setTimeout(() => {
+      try {
+        if (formData.rememberMe) localStorage.setItem(REMEMBER_KEY, formData.email);
+        else localStorage.removeItem(REMEMBER_KEY);
+      } catch {
+        /* storage unavailable */
+      }
       const name = formData.email.split("@")[0].replace(/[._-]+/g, " ");
       login({
         name: name.charAt(0).toUpperCase() + name.slice(1),
@@ -119,7 +133,7 @@ const Login = () => {
               name="rememberMe"
               checked={formData.rememberMe}
               onChange={handleChange}
-              className="w-4 h-4 rounded accent-orange-500"
+              className="w-4 h-4 rounded accent-accent"
             />
             <span className="text-xs text-muted font-medium">Remember me</span>
           </label>
@@ -135,7 +149,7 @@ const Login = () => {
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 w-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-orange-600 text-white text-xs font-semibold uppercase tracking-wider py-3.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-60 cursor-pointer"
+          className="mt-2 w-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-strong text-white text-xs font-semibold uppercase tracking-wider py-3.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-60 cursor-pointer"
         >
           {loading && <Loader2 className="w-4 h-4 animate-spin" />}
           {loading ? "Signing in..." : "Sign In"}

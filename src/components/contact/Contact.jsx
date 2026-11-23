@@ -9,6 +9,7 @@ import {
   Send,
 } from "lucide-react";
 import { useStore } from "../../context/store-context";
+import { siteInfo } from "../../data/site";
 import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
 
@@ -19,27 +20,27 @@ const infoCards = [
     icon: Phone,
     title: "Call Us",
     subtitle: "Mon–Sat, 9am to 6pm",
-    value: "+855 96 575 7413",
-    href: "tel:+855965757413",
+    value: siteInfo.phone,
+    href: siteInfo.phoneHref,
   },
   {
     icon: Mail,
     title: "Email Us",
     subtitle: "We respond within 24 hours",
-    value: "vabdyvavdy929@gmail.com",
-    href: "mailto:vabdyvavdy929@gmail.com",
+    value: siteInfo.email,
+    href: siteInfo.emailHref,
   },
   {
     icon: MapPin,
     title: "Visit Our Store",
     subtitle: "Come say hello",
-    value: "#32, St. 58P, Sen Sok, Phnom Penh",
+    value: siteInfo.address,
   },
   {
     icon: Clock,
     title: "Opening Hours",
     subtitle: "Weekend support available",
-    value: "Mon–Sat 9:00–18:00 · Sun 10:00–16:00",
+    value: siteInfo.hours,
   },
 ];
 
@@ -219,7 +220,7 @@ const Contact = () => {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="mt-1 w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 bg-accent hover:bg-orange-600 text-white text-xs font-semibold uppercase tracking-wider px-8 py-3.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-60 cursor-pointer"
+                    className="mt-1 w-full sm:w-auto self-start inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-strong text-white text-xs font-semibold uppercase tracking-wider px-8 py-3.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-60 cursor-pointer"
                   >
                     {sending ? (
                       <Loader2 className="w-4 h-4 animate-spin" />

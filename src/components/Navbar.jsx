@@ -13,7 +13,9 @@ import {
 } from "lucide-react";
 import { useStore } from "../context/store-context";
 import { formatPrice, products } from "../data/products";
+import useScrollLock from "../hooks/useScrollLock";
 import Drawer from "./ui/Drawer";
+import SmartImage from "./ui/SmartImage";
 
 const navItems = [
   { label: "Home", to: "/" },
@@ -99,11 +101,10 @@ const SearchBox = ({ onDone, autoFocus = false }) => {
                     }}
                     className="flex items-center gap-3 w-full px-3 py-2.5 hover:bg-elevated transition-colors text-left cursor-pointer"
                   >
-                    <img
+                    <SmartImage
                       src={p.image}
                       alt=""
-                      loading="lazy"
-                      className="w-10 h-10 rounded-lg object-cover bg-elevated flex-shrink-0"
+                      className="w-10 h-10 rounded-lg flex-shrink-0"
                     />
                     <span className="flex-1 min-w-0">
                       <span className="block text-sm font-medium text-ink truncate">
@@ -159,25 +160,19 @@ const Navbar = () => {
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [menuOpen]);
+  useScrollLock(menuOpen);
 
   const iconButton =
     "relative p-2.5 rounded-full text-ink hover:bg-elevated transition-colors cursor-pointer";
 
   const linkClass = ({ isActive }) =>
-    `relative px-3 py-2 text-sm font-medium transition-colors rounded-full ${
-      isActive ? "text-ink" : "text-muted hover:text-ink"
+    `relative px-3.5 py-2 text-sm font-medium transition-colors rounded-full ${
+      isActive ? "text-ink bg-elevated" : "text-muted hover:text-ink hover:bg-elevated/60"
     }`;
 
   return (
     <>
-      <div className="bg-ink text-page text-center text-[11px] sm:text-xs font-medium px-4 py-2">
+      <div className="bg-invert text-on-invert/80 text-center text-[11px] sm:text-xs font-medium px-4 py-2">
         Free express delivery on orders over $500 · 0% installment plans available
       </div>
 
@@ -187,7 +182,7 @@ const Navbar = () => {
           aria-label="Main navigation"
         >
           <Link to="/" className="flex items-center gap-2.5 flex-shrink-0" aria-label="MobileX home">
-            <span className="w-9 h-9 rounded-xl bg-ink flex items-center justify-center">
+            <span className="w-9 h-9 rounded-xl bg-invert flex items-center justify-center">
               <Smartphone className="w-5 h-5 text-accent" />
             </span>
             <span className="text-xl font-bold tracking-tight text-ink">
@@ -245,7 +240,10 @@ const Navbar = () => {
             >
               <Heart className="w-5 h-5" />
               {wishlist.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold text-white bg-accent rounded-full">
+                <span
+                  key={wishlist.length}
+                  className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold text-white bg-accent rounded-full animate-badge-pop"
+                >
                   {wishlist.length}
                 </span>
               )}
@@ -259,7 +257,10 @@ const Navbar = () => {
             >
               <ShoppingBag className="w-5 h-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold text-white bg-accent rounded-full">
+                <span
+                  key={cartCount}
+                  className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold text-white bg-accent rounded-full animate-badge-pop"
+                >
                   {cartCount}
                 </span>
               )}
@@ -273,7 +274,7 @@ const Navbar = () => {
                   aria-expanded={accountOpen}
                   aria-haspopup="menu"
                   aria-label="Account menu"
-                  className="ml-1 w-9 h-9 rounded-full bg-accent text-white text-sm font-bold flex items-center justify-center cursor-pointer hover:bg-orange-600 transition-colors"
+                  className="ml-1 w-9 h-9 rounded-full bg-accent text-white text-sm font-bold flex items-center justify-center cursor-pointer hover:bg-accent-strong transition-colors"
                 >
                   {user.name.charAt(0).toUpperCase()}
                 </button>

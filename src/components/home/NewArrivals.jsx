@@ -38,6 +38,14 @@ const NewArrivals = () => {
             </Reveal>
           ))}
         </div>
+
+        <Link
+          to="/shop?sort=newest"
+          className="group sm:hidden flex items-center justify-center gap-1.5 mt-6 text-xs font-semibold uppercase tracking-wider text-ink hover:text-accent transition-colors"
+        >
+          See What's New
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+        </Link>
       </div>
     </section>
   );

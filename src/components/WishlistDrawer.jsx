@@ -4,6 +4,7 @@ import { useStore } from "../context/store-context";
 import { formatPrice, getProductById } from "../data/products";
 import Drawer from "./ui/Drawer";
 import Rating from "./ui/Rating";
+import SmartImage from "./ui/SmartImage";
 
 const WishlistDrawer = () => {
   const {
@@ -49,12 +50,13 @@ const WishlistDrawer = () => {
             if (!product) return null;
             return (
               <li key={id} className="flex gap-4 py-4 first:pt-0">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                  className="w-20 h-20 rounded-xl object-cover bg-elevated flex-shrink-0"
-                />
+                <Link to={`/product/${product.id}`} onClick={close} className="flex-shrink-0">
+                  <SmartImage
+                    src={product.image}
+                    alt={product.name}
+                    className="w-20 h-20 rounded-xl"
+                  />
+                </Link>
                 <div className="flex-1 min-w-0 flex flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -62,7 +64,13 @@ const WishlistDrawer = () => {
                         {product.brand}
                       </p>
                       <h3 className="text-sm font-semibold text-ink truncate">
-                        {product.name}
+                        <Link
+                          to={`/product/${product.id}`}
+                          onClick={close}
+                          className="hover:text-accent transition-colors"
+                        >
+                          {product.name}
+                        </Link>
                       </h3>
                       <Rating value={product.rating} />
                     </div>

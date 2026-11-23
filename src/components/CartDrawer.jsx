@@ -3,6 +3,7 @@ import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useStore } from "../context/store-context";
 import { formatPrice, getProductById } from "../data/products";
 import Drawer from "./ui/Drawer";
+import SmartImage from "./ui/SmartImage";
 
 const CartDrawer = () => {
   const {
@@ -14,7 +15,6 @@ const CartDrawer = () => {
     clearCart,
     cartTotal,
     cartCount,
-    toast,
   } = useStore();
 
   const close = () => setCartOpen(false);
@@ -39,15 +39,13 @@ const CartDrawer = () => {
                 ? "You've unlocked free express delivery."
                 : `Add $${formatPrice(500 - cartTotal)} more for free express delivery.`}
             </p>
-            <button
-              type="button"
-              onClick={() =>
-                toast("Checkout is a demo — no real payment is processed.", "info")
-              }
-              className="w-full bg-accent hover:bg-orange-600 text-white text-xs font-semibold uppercase tracking-wider py-3.5 rounded-xl transition-all active:scale-95 cursor-pointer"
+            <Link
+              to="/checkout"
+              onClick={close}
+              className="w-full flex items-center justify-center bg-accent hover:bg-accent-strong text-white text-xs font-semibold uppercase tracking-wider py-3.5 rounded-xl transition-all active:scale-95"
             >
               Checkout · ${formatPrice(cartTotal)}
-            </button>
+            </Link>
             <button
               type="button"
               onClick={clearCart}
@@ -85,12 +83,13 @@ const CartDrawer = () => {
             if (!product) return null;
             return (
               <li key={item.id} className="flex gap-4 py-4 first:pt-0">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                  className="w-20 h-20 rounded-xl object-cover bg-elevated flex-shrink-0"
-                />
+                <Link to={`/product/${product.id}`} onClick={close} className="flex-shrink-0">
+                  <SmartImage
+                    src={product.image}
+                    alt={product.name}
+                    className="w-20 h-20 rounded-xl"
+                  />
+                </Link>
                 <div className="flex-1 min-w-0 flex flex-col">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -98,7 +97,13 @@ const CartDrawer = () => {
                         {product.brand}
                       </p>
                       <h3 className="text-sm font-semibold text-ink truncate">
-                        {product.name}
+                        <Link
+                          to={`/product/${product.id}`}
+                          onClick={close}
+                          className="hover:text-accent transition-colors"
+                        >
+                          {product.name}
+                        </Link>
                       </h3>
                     </div>
                     <button

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { categories, products } from "../../data/products";
 import Reveal from "../ui/Reveal";
+import SmartImage from "../ui/SmartImage";
 
 const Category = () => {
   return (
@@ -35,13 +36,13 @@ const Category = () => {
                   className="group flex flex-col bg-surface border border-line rounded-2xl overflow-hidden shadow-card hover:shadow-lift hover:-translate-y-1 transition-all duration-300"
                 >
                   <div className="relative w-full aspect-square overflow-hidden bg-elevated">
-                    <img
+                    <SmartImage
                       src={category.image}
                       alt={category.name}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                      className="w-full h-full"
+                      imgClassName="group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
                   </div>
                   <div className="p-3.5 text-center">
                     <h3 className="text-sm font-semibold text-ink group-hover:text-accent transition-colors leading-tight">

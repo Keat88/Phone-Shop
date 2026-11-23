@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, CircleAlert, Eye, EyeOff, Loader2 } from "lucide-react";
 import AuthLayout from "../components/auth/AuthLayout";
@@ -19,6 +19,11 @@ const Register = () => {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const successRef = useRef(null);
+
+  useEffect(() => {
+    if (isSuccess && successRef.current) successRef.current.focus();
+  }, [isSuccess]);
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
@@ -64,14 +69,20 @@ const Register = () => {
           <div className="w-16 h-16 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-bold text-ink">Welcome aboard!</h2>
+          <h2
+            ref={successRef}
+            tabIndex={-1}
+            className="text-xl font-bold text-ink focus:outline-none"
+          >
+            Welcome aboard!
+          </h2>
           <p className="text-sm text-muted max-w-xs">
             Your account has been created. You can now sign in and start
             shopping.
           </p>
           <Link
             to="/login"
-            className="mt-2 inline-block bg-accent hover:bg-orange-600 text-white text-xs font-semibold uppercase tracking-wider px-7 py-3.5 rounded-xl transition-all active:scale-95"
+            className="mt-2 inline-block bg-accent hover:bg-accent-strong text-white text-xs font-semibold uppercase tracking-wider px-7 py-3.5 rounded-xl transition-all active:scale-95"
           >
             Go to Login
           </Link>
@@ -176,10 +187,26 @@ const Register = () => {
                 name="agreeTerms"
                 checked={formData.agreeTerms}
                 onChange={handleChange}
-                className="mt-0.5 w-4 h-4 rounded accent-orange-500"
+                className="mt-0.5 w-4 h-4 rounded accent-accent"
               />
               <span className="text-xs text-muted leading-relaxed">
-                I agree to the MobileX Terms of Service and Privacy Policy.
+                I agree to the MobileX{" "}
+                <Link
+                  to="/terms"
+                  className="font-semibold text-accent hover:underline"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  Terms of Service
+                </Link>{" "}
+                and{" "}
+                <Link
+                  to="/privacy"
+                  className="font-semibold text-accent hover:underline"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  Privacy Policy
+                </Link>
+                .
               </span>
             </label>
             {errors.agreeTerms && <p className="text-xs text-red-500 mt-1">{errors.agreeTerms}</p>}
@@ -188,7 +215,7 @@ const Register = () => {
           <button
             type="submit"
             disabled={loading}
-            className="mt-2 w-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-orange-600 text-white text-xs font-semibold uppercase tracking-wider py-3.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-60 cursor-pointer"
+            className="mt-2 w-full inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent-strong text-white text-xs font-semibold uppercase tracking-wider py-3.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-60 cursor-pointer"
           >
             {loading && <Loader2 className="w-4 h-4 animate-spin" />}
             {loading ? "Creating account..." : "Create Account"}

@@ -11,10 +11,14 @@ import BackToTop from "./components/ui/BackToTop";
 import Home from "./page/Home";
 import Shop from "./components/shop/Shop";
 import Service from "./components/service/Service";
-import About from "./page/About";
+import ContentAbout from "./components/about/ContentAbout";
 import Contact from "./components/contact/Contact";
 import Login from "./page/Login";
 import Register from "./page/Register";
+import ProductDetail from "./page/ProductDetail";
+import Checkout from "./page/Checkout";
+import Legal from "./page/Legal";
+import NotFound from "./page/NotFound";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -37,12 +41,16 @@ const App = () => {
         <Routes location={location}>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/checkout" element={<Checkout />} />
           <Route path="/service" element={<Service />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/about" element={<ContentAbout />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="*" element={<Home />} />
+          <Route path="/terms" element={<Legal variant="terms" />} />
+          <Route path="/privacy" element={<Legal variant="privacy" />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       {!isAuthPage && <Footer />}

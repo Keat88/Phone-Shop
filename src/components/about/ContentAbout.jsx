@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
 import Reveal from "../ui/Reveal";
+import SmartImage from "../ui/SmartImage";
 
 const stats = [
   { label: "Happy Customers", value: "50K+" },
@@ -92,11 +93,11 @@ const ContentAbout = () => {
 
           <Reveal delay={120} className="relative flex justify-center items-center">
             <div className="relative w-full max-w-lg aspect-square rounded-3xl overflow-hidden shadow-lift bg-elevated border border-line">
-              <img
+              <SmartImage
                 src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=900&auto=format&fit=crop&q=75"
                 alt="Premium smartphones at the MobileX store"
-                loading="lazy"
-                className="w-full h-full object-cover hover:scale-105 duration-500 transition-transform"
+                className="w-full h-full"
+                imgClassName="hover:scale-105"
               />
             </div>
             <div className="absolute -bottom-5 left-2 sm:left-6 bg-surface border border-line p-4 rounded-2xl shadow-lift hidden sm:flex items-center gap-3">
@@ -111,13 +112,13 @@ const ContentAbout = () => {
           </Reveal>
         </div>
 
-        <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-6 bg-ink rounded-3xl p-8 sm:p-10 text-center">
+        <Reveal className="grid grid-cols-2 lg:grid-cols-4 gap-6 bg-invert border border-line rounded-3xl p-8 sm:p-10 text-center">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center justify-center">
               <span className="text-3xl sm:text-4xl font-bold text-accent tracking-tight">
                 {stat.value}
               </span>
-              <span className="text-xs sm:text-sm font-medium text-white/50 mt-1.5">
+              <span className="text-xs sm:text-sm font-medium text-on-invert/50 mt-1.5">
                 {stat.label}
               </span>
             </div>
@@ -162,7 +163,7 @@ const ContentAbout = () => {
           <div className="flex flex-wrap justify-center gap-3 mt-8">
             <Link
               to="/contact"
-              className="bg-accent hover:bg-orange-600 text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-all active:scale-95"
+              className="bg-accent hover:bg-accent-strong text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-all active:scale-95"
             >
               Talk to Our Team
             </Link>

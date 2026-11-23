@@ -132,7 +132,7 @@ const Service = () => {
                     <span className="absolute top-5 right-5 text-3xl font-bold text-line select-none">
                       {String(i + 1).padStart(2, "0")}
                     </span>
-                    <div className="w-11 h-11 rounded-xl bg-ink text-accent flex items-center justify-center mb-5">
+                    <div className="w-11 h-11 rounded-xl bg-invert text-accent flex items-center justify-center mb-5">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </div>
                     <h3 className="text-base font-bold text-ink mb-2">{step.title}</h3>
@@ -146,29 +146,29 @@ const Service = () => {
           </div>
         </div>
 
-        <Reveal className="relative bg-ink rounded-3xl px-6 sm:px-12 py-12 text-center overflow-hidden">
+        <Reveal className="relative bg-invert border border-line rounded-3xl px-6 sm:px-12 py-12 text-center overflow-hidden">
           <div
             className="absolute -top-20 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full bg-accent/15 blur-3xl pointer-events-none"
             aria-hidden="true"
           />
           <div className="relative">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-on-invert">
               Need help choosing or fixing a device?
             </h2>
-            <p className="text-sm sm:text-base text-white/60 mt-3 max-w-xl mx-auto">
+            <p className="text-sm sm:text-base text-on-invert/60 mt-3 max-w-xl mx-auto">
               Our specialists are online now. Get a free consultation or a
               no-obligation trade-in quote in minutes.
             </p>
             <div className="flex flex-wrap justify-center gap-3 mt-8">
               <Link
                 to="/contact"
-                className="bg-accent hover:bg-orange-600 text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-all active:scale-95"
+                className="bg-accent hover:bg-accent-strong text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-all active:scale-95"
               >
                 Contact an Expert
               </Link>
               <Link
                 to="/shop"
-                className="bg-white/5 border border-white/15 text-white text-sm font-semibold px-7 py-3.5 rounded-full hover:bg-white/10 transition-all active:scale-95"
+                className="bg-on-invert/5 border border-on-invert/15 text-on-invert text-sm font-semibold px-7 py-3.5 rounded-full hover:bg-on-invert/10 transition-all active:scale-95"
               >
                 Browse Devices
               </Link>

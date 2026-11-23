@@ -1,8 +1,11 @@
-import { useEffect, useState } from "react";
-import { Check, Heart, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Check, Heart, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { useStore } from "../../context/store-context";
 import { discountPercent, formatPrice, getProductById } from "../../data/products";
+import useFocusTrap from "../../hooks/useFocusTrap";
 import Rating from "./Rating";
+import SmartImage from "./SmartImage";
 
 const QuickView = () => {
   const {
@@ -14,10 +17,13 @@ const QuickView = () => {
     openCart,
   } = useStore();
   const [qtyState, setQtyState] = useState({ id: quickViewId, qty: 1 });
+  const panelRef = useRef(null);
   const product = quickViewId !== null ? getProductById(quickViewId) : null;
   const qty = qtyState.id === quickViewId ? qtyState.qty : 1;
   const setQty = (updater) =>
     setQtyState({ id: quickViewId, qty: updater(qty) });
+
+  useFocusTrap(panelRef, product !== null);
 
   useEffect(() => {
     if (!product) return;
@@ -41,10 +47,12 @@ const QuickView = () => {
         onClick={closeQuickView}
       />
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label={`${product.name} quick view`}
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface rounded-3xl shadow-lift animate-scale-in"
+        tabIndex={-1}
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-surface rounded-3xl shadow-lift animate-scale-in focus:outline-none"
       >
         <button
           type="button"
@@ -57,10 +65,10 @@ const QuickView = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2">
           <div className="relative aspect-square md:aspect-auto md:min-h-[420px] bg-elevated overflow-hidden">
-            <img
+            <SmartImage
               src={product.image}
               alt={product.name}
-              className="w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full"
             />
             <div className="absolute top-4 left-4 flex flex-col gap-1.5">
               {product.isNew && (
@@ -168,6 +176,15 @@ const QuickView = () => {
                 ? "This item is currently unavailable."
                 : "Free delivery · Official warranty · 14-day returns"}
             </p>
+
+            <Link
+              to={`/product/${product.id}`}
+              onClick={closeQuickView}
+              className="group mt-4 flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent hover:text-accent-strong transition-colors"
+            >
+              View Full Details
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            </Link>
           </div>
         </div>
       </div>

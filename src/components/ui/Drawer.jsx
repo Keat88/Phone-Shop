@@ -1,7 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
+import useFocusTrap from "../../hooks/useFocusTrap";
 
 const Drawer = ({ open, onClose, title, children, footer, side = "right" }) => {
+  const panelRef = useRef(null);
+  useFocusTrap(panelRef, open);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => {
@@ -20,6 +24,7 @@ const Drawer = ({ open, onClose, title, children, footer, side = "right" }) => {
     <div
       className={`fixed inset-0 z-[100] ${open ? "" : "pointer-events-none"}`}
       aria-hidden={!open}
+      inert={!open ? true : undefined}
     >
       <div
         className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${
@@ -28,10 +33,12 @@ const Drawer = ({ open, onClose, title, children, footer, side = "right" }) => {
         onClick={onClose}
       />
       <aside
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`absolute top-0 h-full w-full max-w-md bg-surface shadow-lift flex flex-col transition-transform duration-300 ease-out ${sideClasses}`}
+        tabIndex={-1}
+        className={`absolute top-0 h-full w-full max-w-md bg-surface shadow-lift flex flex-col transition-transform duration-300 ease-out focus:outline-none ${sideClasses}`}
       >
         <header className="flex items-center justify-between px-6 py-4 border-b border-line">
           <h2 className="text-base font-bold text-ink">{title}</h2>

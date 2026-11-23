@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { StoreContext } from "./store-context";
 import { getProductById } from "../data/products";
+import useScrollLock from "../hooks/useScrollLock";
 
 const readStorage = (key, fallback) => {
   try {
@@ -45,13 +46,7 @@ const StoreProvider = ({ children }) => {
     }
   }, [theme]);
 
-  useEffect(() => {
-    const locked = cartOpen || wishlistOpen || quickViewId !== null;
-    document.body.style.overflow = locked ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [cartOpen, wishlistOpen, quickViewId]);
+  useScrollLock(cartOpen || wishlistOpen || quickViewId !== null);
 
   const toggleTheme = useCallback(
     () => setTheme((t) => (t === "dark" ? "light" : "dark")),

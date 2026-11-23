@@ -3,22 +3,33 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --page: #f8fafc;
+  color-scheme: light;
+  --page: #f7f7f8;
   --surface: #ffffff;
   --elevated: #f4f4f5;
-  --ink: #171717;
-  --muted: #71717a;
+  --ink: #18181b;
+  --muted: #61616a;
   --line: #e4e4e7;
   --accent: #f97316;
+  --accent-strong: #ea580c;
+  --invert: #17171a;
+  --on-invert: #fafafa;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.05);
+  --lift-shadow: 0 4px 8px rgb(0 0 0 / 0.05), 0 16px 40px rgb(0 0 0 / 0.1);
 }
 
 .dark {
-  --page: #0a0a0a;
-  --surface: #171717;
-  --elevated: #262626;
-  --ink: #fafafa;
+  color-scheme: dark;
+  --page: #09090b;
+  --surface: #131316;
+  --elevated: #1e1e22;
+  --ink: #f4f4f5;
   --muted: #a1a1aa;
-  --line: #2e2e2e;
+  --line: #27272c;
+  --invert: #101013;
+  --on-invert: #fafafa;
+  --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+  --lift-shadow: 0 4px 8px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.45);
 }
 
 @theme inline {
@@ -29,13 +40,17 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-invert: var(--invert);
+  --color-on-invert: var(--on-invert);
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.05);
-  --shadow-lift: 0 4px 8px rgb(0 0 0 / 0.05), 0 16px 40px rgb(0 0 0 / 0.1);
+  --shadow-card: var(--card-shadow);
+  --shadow-lift: var(--lift-shadow);
   --animate-fade-in: fade-in 0.4s ease both;
   --animate-slide-up: slide-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-toast-in: toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-scale-in: scale-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-badge-pop: badge-pop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes fade-in {
@@ -58,6 +73,12 @@
   to { opacity: 1; transform: scale(1); }
 }
 
+@keyframes badge-pop {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -68,6 +89,11 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .reveal {
