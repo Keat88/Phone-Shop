@@ -1,65 +1,157 @@
-import { MdPhonelinkSetup } from "react-icons/md";
+import { Link } from "react-router-dom";
+import { Mail, MapPin, Phone, Smartphone } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaTelegram, FaYoutube } from "react-icons/fa6";
+import { categories } from "../data/products";
+import Newsletter from "./ui/Newsletter";
+
+const socials = [
+  { label: "Facebook", href: "https://facebook.com", Icon: FaFacebookF },
+  { label: "Instagram", href: "https://instagram.com", Icon: FaInstagram },
+  { label: "Telegram", href: "https://telegram.org", Icon: FaTelegram },
+  { label: "YouTube", href: "https://youtube.com", Icon: FaYoutube },
+];
+
+const companyLinks = [
+  { label: "Home", to: "/" },
+  { label: "Shop", to: "/shop" },
+  { label: "Services", to: "/service" },
+  { label: "About Us", to: "/about" },
+  { label: "Contact", to: "/contact" },
+];
+
+const supportLinks = [
+  { label: "Create Account", to: "/register" },
+  { label: "Sign In", to: "/login" },
+  { label: "Delivery & Warranty", to: "/service" },
+  { label: "Trade-In Program", to: "/service" },
+  { label: "Get Support", to: "/contact" },
+];
+
+const payments = ["VISA", "Mastercard", "AMEX", "ABA Pay", "Wing"];
 
 const Footer = () => {
   return (
-    <footer className="px-6 pt-8 bg-slate-800 md:px-16 lg:px-36 w-full text-gray-300">
-      <div className="flex flex-col md:flex-row justify-between w-full gap-10 border-b border-gray-500 pb-10">
-        <div className="md:max-w-96">
-         <div className="flex">
-           <MdPhonelinkSetup size={'32'}/>
-           <h3 className="text-2xl font-bold ">
-            Mobile<span className="text-orange-400">X</span>
-           </h3>
-         </div>
-          <p className="mt-6 text-sm">
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Totam
-            eaque nesciunt repellat officiis aliquam possimus molestiae rem,
-            nisi, reiciendis ut, deserunt veritatis maiores eum et corporis
-            porro dolore exercitationem. Odio?
-          </p>
-          <div className="flex items-center gap-2 mt-4">
-            <img
-              src="https://i.pinimg.com/736x/13/b8/73/13b8738f3c72db2bb07caacf8a8e5db2.jpg"
-              alt="google play"
-              className="h-10 w-auto border border-white rounded"
-            />
-            <img
-              src="https://i.pinimg.com/1200x/9d/9e/82/9d9e82055328feaab2b512303f875195.jpg"
-              alt="app store"
-              className="h-10 w-auto border border-white rounded"
-            />
+    <footer className="bg-ink text-white/70">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-16 pt-16 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          <div className="lg:col-span-4">
+            <Link to="/" className="flex items-center gap-2.5" aria-label="MobileX home">
+              <span className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center">
+                <Smartphone className="w-5 h-5 text-accent" />
+              </span>
+              <span className="text-xl font-bold tracking-tight text-white">
+                Mobile<span className="text-accent">X</span>
+              </span>
+            </Link>
+            <p className="text-sm leading-relaxed mt-5 max-w-xs">
+              Your premium destination for genuine smartphones, tablets,
+              wearables, and accessories — backed by official warranties and
+              expert support.
+            </p>
+            <div className="flex items-center gap-2 mt-6">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`MobileX on ${label}`}
+                  className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:bg-accent hover:border-accent transition-colors"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
           </div>
-        </div>
-        <div className="flex-1 flex items-start md:justify-end gap-20 md:gap-40">
-          <div>
-            <h2 className="font-semibold mb-5">Company</h2>
-            <ul className="text-sm space-y-2">
-              <li>
-                <a href="#">Home</a>
+
+          <nav className="lg:col-span-2" aria-label="Shop categories">
+            <h2 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">
+              Shop
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              {categories.map((cat) => (
+                <li key={cat.id}>
+                  <Link
+                    to={`/shop?category=${encodeURIComponent(cat.name)}`}
+                    className="hover:text-accent transition-colors"
+                  >
+                    {cat.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav className="lg:col-span-2" aria-label="Company">
+            <h2 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">
+              Company
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              {companyLinks.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.to} className="hover:text-accent transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav className="lg:col-span-2" aria-label="Support">
+            <h2 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">
+              Support
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              {supportLinks.map((link) => (
+                <li key={link.label}>
+                  <Link to={link.to} className="hover:text-accent transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-2">
+            <h2 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">
+              Newsletter
+            </h2>
+            <p className="text-sm mb-4">Exclusive deals, right to your inbox.</p>
+            <Newsletter compact />
+            <ul className="mt-6 space-y-2.5 text-xs">
+              <li className="flex items-center gap-2">
+                <Phone className="w-3.5 h-3.5 text-accent flex-shrink-0" />
+                +855 96 575 7413
               </li>
-              <li>
-                <a href="#">Shop</a>
+              <li className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-accent flex-shrink-0" />
+                <span className="truncate">vabdyvavdy929@gmail.com</span>
               </li>
-              <li>
-                <a href="#">Contact us</a>
-              </li>
-              <li>
-                <a href="#">Service</a>
+              <li className="flex items-start gap-2">
+                <MapPin className="w-3.5 h-3.5 text-accent flex-shrink-0 mt-0.5" />
+                #32, St. 58P, Sen Sok, Phnom Penh
               </li>
             </ul>
           </div>
-          <div>
-            <h2 className="font-semibold mb-5">Get in touch</h2>
-            <div className="text-sm space-y-2">
-              <p>+885965757413</p>
-              <p>Vabdyvavdy929@gmail.com</p>
-            </div>
-          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8">
+          <p className="text-xs text-white/50 text-center sm:text-left">
+            © {new Date().getFullYear()} MobileX. All rights reserved. Crafted with
+            care in Phnom Penh.
+          </p>
+          <ul className="flex items-center gap-2" aria-label="Accepted payment methods">
+            {payments.map((p) => (
+              <li
+                key={p}
+                className="text-[10px] font-semibold text-white/60 border border-white/15 rounded-md px-2 py-1"
+              >
+                {p}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <p className="pt-4 text-center text-sm pb-5">
-        Copyright {new Date().getFullYear()} © Don't forget me ? I'm Keat
-      </p>
     </footer>
   );
 };

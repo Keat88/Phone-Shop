@@ -1,20 +1,27 @@
-import Category from "../components/home/Category"
-import FaQ from "../components/home/FaQ"
-import Hero from "../components/home/Hero"
-import PopularSection from "../components/home/PopularSection"
-import WhyChooseUs from "../components/home/WhyChooseUs"
-
+import Hero from "../components/home/Hero";
+import Category from "../components/home/Category";
+import PopularSection from "../components/home/PopularSection";
+import PromoBanner from "../components/home/PromoBanner";
+import NewArrivals from "../components/home/NewArrivals";
+import WhyChooseUs from "../components/home/WhyChooseUs";
+import Testimonials from "../components/home/Testimonials";
+import FaQ from "../components/home/FaQ";
+import Newsletter from "../components/ui/Newsletter";
 
 const Home = () => {
   return (
-    <div className="py-20">
-    <Hero/>
-    <Category/>
-    <PopularSection/>
-    <WhyChooseUs/>
-    <FaQ/>
-    </div>
-  )
-}
+    <>
+      <Hero />
+      <Category />
+      <PopularSection />
+      <PromoBanner />
+      <NewArrivals />
+      <WhyChooseUs />
+      <Testimonials />
+      <FaQ />
+      <Newsletter />
+    </>
+  );
+};
 
-export default Home
+export default Home;

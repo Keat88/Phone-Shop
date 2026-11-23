@@ -1,110 +1,70 @@
-import  { useState } from "react";
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { faqs } from "../../data/products";
+import SectionHeading from "../ui/SectionHeading";
+import Reveal from "../ui/Reveal";
 
 const FaQ = () => {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const faqsData = [
-    {
-      question: "What payment methods do you accept?",
-      answer:
-        "We accept major credit cards (Visa, MasterCard, American Express), digital wallets, and secure online payment options.",
-    },
-    {
-      question: "How long does shipping take?",
-      answer:
-        "Standard delivery typically takes 2-5 business days. Express shipping options are available at checkout.",
-    },
-    {
-      question: "Are all products original with warranty?",
-      answer:
-        "Yes, 100% of our products are genuine and come with official brand manufacturer warranties.",
-    },
-    {
-      question: "What is your return policy?",
-      answer:
-        "We offer a 14-day hassle-free return policy for unused items in original packaging.",
-    },
-    {
-      question: "How can I track my order status?",
-      answer:
-        "Once your order is shipped, you will receive an email with a tracking code to follow your package in real time.",
-    },
-  ];
+  const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section className="w-full bg-white py-16 px-6 sm:px-12 lg:px-24">
-      <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
-        {/* Badge & Header */}
-        <span className="inline-block bg-orange-50 text-orange-500 border border-orange-200/60 text-xs font-semibold uppercase tracking-widest px-3.5 py-1.5 rounded-full mb-3">
-          FAQ
-        </span>
-        <h2 className="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-gray-900">
-          Frequently Asked Questions
-        </h2>
-        <p className="text-sm sm:text-base text-gray-500 mt-3 max-w-lg leading-relaxed">
-          Everything you need to know about our products, delivery, warranties, and store policies.
-        </p>
+    <section className="w-full px-4 sm:px-8 lg:px-16 py-16 bg-surface border-y border-line">
+      <div className="max-w-3xl mx-auto">
+        <SectionHeading
+          eyebrow="FAQ"
+          title="Frequently Asked Questions"
+          subtitle="Everything you need to know about products, delivery, warranties, and store policies."
+        />
 
-       
-        <div className="w-full mt-10 flex flex-col gap-3 text-left">
-          {faqsData.map((faq, index) => {
+        <Reveal className="mt-10 flex flex-col gap-3">
+          {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
               <div
-                key={index}
-                className={`border rounded-lg transition-all duration-300 overflow-hidden ${
+                key={faq.question}
+                className={`border rounded-2xl transition-all duration-300 overflow-hidden ${
                   isOpen
-                    ? "border-orange-300 bg-orange-50/20 shadow-sm"
-                    : "border-gray-100 bg-gray-50/50 hover:border-gray-200 hover:bg-gray-50"
+                    ? "border-accent/40 bg-accent/5 shadow-card"
+                    : "border-line bg-page hover:border-muted/40"
                 }`}
               >
-                {/* Header Button */}
                 <button
                   type="button"
-                  className="flex items-center justify-between w-full p-5 text-left cursor-pointer focus:outline-none"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-panel-${index}`}
+                  id={`faq-button-${index}`}
+                  className="flex items-center justify-between gap-4 w-full p-5 text-left cursor-pointer"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                 >
                   <span
-                    className={`text-sm sm:text-base font-semibold transition-colors duration-200 ${
-                      isOpen ? "text-orange-400" : "text-gray-900"
+                    className={`text-sm sm:text-base font-semibold transition-colors ${
+                      isOpen ? "text-accent" : "text-ink"
                     }`}
                   >
                     {faq.question}
                   </span>
-
                   <span
-                    className={`flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-300 ${
+                    className={`flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full border transition-all duration-300 ${
                       isOpen
-                        ? "bg-orange-400 border-orange-400 text-white rotate-180"
-                        : "bg-white border-gray-200 text-gray-500"
+                        ? "bg-accent border-accent text-white rotate-180"
+                        : "bg-surface border-line text-muted"
                     }`}
+                    aria-hidden="true"
                   >
-                    <svg
-                      className="w-4 h-4"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                      />
-                    </svg>
+                    <ChevronDown className="w-4 h-4" />
                   </span>
                 </button>
 
-                {/* Animated Body Content */}
                 <div
+                  id={`faq-panel-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-button-${index}`}
                   className={`grid transition-all duration-300 ease-in-out ${
-                    isOpen
-                      ? "grid-rows-[1fr] opacity-100 pb-5"
-                      : "grid-rows-[0fr] opacity-0"
+                    isOpen ? "grid-rows-[1fr] opacity-100 pb-5" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
                   <div className="overflow-hidden px-5">
-                    <p className="text-xs sm:text-sm text-gray-600 leading-relaxed pt-1 border-t border-orange-100/60">
+                    <p className="text-sm text-muted leading-relaxed pt-3 border-t border-accent/20">
                       {faq.answer}
                     </p>
                   </div>
@@ -112,7 +72,7 @@ const FaQ = () => {
               </div>
             );
           })}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,61 +1,60 @@
 import { Headset, ShieldCheck, Tag, Users } from "lucide-react";
+import SectionHeading from "../ui/SectionHeading";
+import Reveal from "../ui/Reveal";
 
 const features = [
   {
     icon: Users,
     title: "Trusted by Thousands",
-    description: "50,000+ happy customers trust our service.",
+    description: "50,000+ happy customers across Cambodia trust MobileX for their tech.",
   },
   {
     icon: Tag,
     title: "Best Prices Guaranteed",
-    description: "Find the best prices on the latest mobiles.",
+    description: "Transparent pricing with price-match on identical genuine products.",
   },
   {
     icon: Headset,
-    title: "Expert Support",
-    description: "Get help from our experts anytime you need.",
+    title: "Expert Support 24/7",
+    description: "Real technicians, real answers — before and after every purchase.",
   },
   {
     icon: ShieldCheck,
     title: "Warranty & Genuine",
-    description: "Official warranty on all products.",
+    description: "Official manufacturer warranty on 100% of the products we sell.",
   },
 ];
+
 const WhyChooseUs = () => {
   return (
-    <section className="w-full bg-white py-12 px-6 sm:px-12 lg:px-24">
-      {/* Section Header */}
-      <div className="text-center mb-10">
-        <h2 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-wide text-gray-800">
-          Why Choose Us?
-        </h2>
-      </div>
+    <section className="w-full px-4 sm:px-8 lg:px-16 py-16 bg-surface border-y border-line">
+      <div className="max-w-7xl mx-auto">
+        <SectionHeading
+          eyebrow="The MobileX Difference"
+          title="Why Choose Us"
+          subtitle="We're not just a store — we're your long-term technology partner."
+        />
 
-      {/* Grid Cards Container */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-        {features.map((feature, index) => {
-          const Icon = feature.icon;
-          return (
-            <div
-              key={index}
-              className="flex items-center space-x-4 bg-gray-50 border border-gray-100 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1"
-            >
-              <div className="flex-shrink-0 p-3 bg-orange-50 rounded-xl text-orange-400">
-                <Icon className="w-8 h-8 stroke-[1.75]" />
-              </div>
-
-              <div className="flex flex-col">
-                <h3 className="font-bold text-gray-600 text-sm sm:text-base leading-snug">
-                  {feature.title}
-                </h3>
-                <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                  {feature.description}
-                </p>
-              </div>
-            </div>
-          );
-        })}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12">
+          {features.map((feature, i) => {
+            const Icon = feature.icon;
+            return (
+              <Reveal key={feature.title} delay={i * 80}>
+                <div className="group h-full flex flex-col items-start bg-page border border-line rounded-2xl p-6 hover:shadow-lift hover:-translate-y-1 transition-all duration-300">
+                  <div className="p-3 bg-accent/10 rounded-xl text-accent group-hover:bg-accent group-hover:text-white transition-colors duration-300 mb-5">
+                    <Icon className="w-6 h-6" strokeWidth={1.75} />
+                  </div>
+                  <h3 className="font-bold text-ink text-base leading-snug">
+                    {feature.title}
+                  </h3>
+                  <p className="text-sm text-muted mt-2 leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
